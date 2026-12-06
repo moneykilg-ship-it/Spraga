@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f6">
+  <title>SPRAGA — комбуча</title>
+  <link rel="stylesheet" href="style.css?v=mobile-about-type">
+  <link rel="stylesheet" href="motion.css?v=footer-wave">
+  <link rel="stylesheet" href="can.css">
+  <script src="app.js?v=can-preview" type="module"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="basket" viewBox="0 0 24 24"><path d="M2 3h3l2.5 11h12l2-8H6M8 17h11"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m3 3 18 18M21 3 3 21"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13m-6 3v7m2-7v7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+  <main id="home" class="home">
+    <header class="site-header">
+      <a href="#" aria-label="SPRAGA — головна"><img src="assets/logo.webp" alt="SPRAGA"></a>
+      <nav aria-label="Розділи сайту">
+        <a href="#about"><img src="assets/menu-about.webp" width="158" height="70" alt="про нас"></a>
+        <a href="#flavors"><img src="assets/menu-flavors.webp" width="122" height="70" alt="смаки"></a>
+        <a href="#production"><img src="assets/menu-production.webp" width="254" height="70" alt="виробництво"></a>
+        <a href="#reviews"><img src="assets/menu-reviews.webp" width="140" height="70" alt="відгуки"></a>
+      </nav>
+      <button class="icon header-cart" data-action="drawer" aria-label="Відкрити кошик"><svg><use href="#basket"/></svg><span id="badge" hidden></span></button>
+    </header>
+    <section class="hero">
+      <img class="hero-art" src="assets/hero.webp" width="1440" height="985" alt="">
+      <div class="hero-message">
+        <h1><img src="assets/hero-title.webp" alt="Тамуй спрагу зі смаком"></h1>
+        <a class="button hero-button" href="#flavors"><img src="assets/choose-flavor-label.webp" width="377" height="86" alt="обрати смак"></a>
+      </div>
+    </section>
+    <section id="flavors" class="flavors wrap">
+      <h2><img class="flavors-title" src="assets/flavors.webp" alt="Смаки"></h2>
+      <div class="carousel">
+        <div id="products" class="product-list"></div>
+        <button data-action="next-flavor" class="icon round next" aria-label="Наступний смак"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="about" class="about wrap">
+      <h2><img src="assets/about-heading.webp" width="616" height="151" alt="Про нас. Привіт, ми — Spraga"></h2>
+      <div class="about-story">
+        <div class="about-frame">
+          <figure>
+            <img src="assets/about-first.webp" width="683" height="400" alt="Дівчина п’є комбучу" loading="lazy">
+            <figcaption>
+              <picture>
+                <source media="(max-width: 520px), (min-width: 761px) and (max-width: 960px)" srcset="assets/about-caption-first-mobile.webp" width="1000" height="246">
+                <img class="caption-art" src="assets/about-caption-first.webp" width="1366" height="164" alt="Бренд комбучі для тих, хто хоче та почуватися здоровіше вже сьогодні." loading="lazy">
+              </picture>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="about-frame">
+          <figure>
+            <img src="assets/about-second.webp" width="683" height="718" alt="Чай у процесі заварювання" loading="lazy">
+            <figcaption>
+              <picture>
+                <source media="(max-width: 520px), (min-width: 761px) and (max-width: 960px)" srcset="assets/about-caption-second-mobile.webp" width="1000" height="246">
+                <img class="caption-art" src="assets/about-caption-second.webp" width="1210" height="164" alt="Наша комбуча це живий напій на основі корисного чайного гриба." loading="lazy">
+              </picture>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <div class="water-frame" id="water">
+      <figure class="water">
+        <video class="water-film" aria-label="Здоровий спосіб пиття" poster="assets/water.webp" muted loop playsinline preload="none">
+          <source src="assets/water-flow.mp4" type="video/mp4">
+        </video>
+        <button class="icon water-toggle" type="button" aria-label="Відтворити рух води" hidden><span aria-hidden="true">▶</span></button>
+      </figure>
+    </div>
+    <div class="production-viewport">
+      <section id="production" class="production wrap">
+        <div class="production-frame">
+          <h2><img src="assets/production.webp" alt="Виробництво" loading="lazy"></h2>
+        </div>
+        <div class="production-frame">
+          <div class="production-photo small-production">
+            <img src="assets/production-first.webp" width="785" height="344" alt="Пляшки комбучі" loading="lazy">
+          </div>
+        </div>
+        <div class="production-frame">
+          <div class="production-photo">
+            <img src="assets/production-second.webp" width="1346" height="752" alt="Лінія розливу комбучі" loading="lazy">
+          </div>
+        </div>
+        <div class="production-frame">
+          <p class="production-caption">
+            <picture>
+              <source media="(max-width: 560px)" srcset="assets/production-caption-phone.webp" width="1080" height="656">
+              <source media="(max-width: 960px)" srcset="assets/production-caption-tablet.webp" width="1800" height="410">
+              <img src="assets/production-caption.webp" width="2692" height="246" alt="Розлив у зручні баночки та доставка до вас. Ми варимо комбучу за класичною технологією ручної роботи, ретельно контролюючи кожну партію від першого листочка чаю до стильної баночки на полиці." loading="lazy">
+            </picture>
+          </p>
+        </div>
+      </section>
+    </div>
+    <section id="reviews" class="reviews">
+      <div class="review-art-frame">
+        <h2><img src="assets/reviews.webp" width="1440" height="1051" alt="Відгуки" loading="lazy"></h2>
+      </div>
+      <div class="carousel wrap">
+        <div id="review-list" class="review-list">
+          <article>
+            <img class="caption-art review-art" src="assets/review-1.webp" width="788" height="388" alt="марта. «нарешті знайшла ідеальну заміну солодким газованкам! дуже освіжає, немає нудотного цукрового післясмаку і чудово бадьорить після тренування.»" loading="lazy">
+            <h3><img src="assets/avatar-1.webp" width="61" height="60" alt="">марта</h3><p>«нарешті знайшла ідеальну заміну солодким газованкам! дуже освіжає, немає нудотного цукрового післясмаку і чудово бадьорить після тренування.»</p></article>
+          <article>
+            <img class="caption-art review-art" src="assets/review-2.webp" width="734" height="388" alt="олексій. «п’ю замість другої чашки кави після обіду. легкість у шлунку неймовірна, а смак натуральний відчувається, реальний сік ягід, а не хімоза!»" loading="lazy">
+            <h3><img src="assets/avatar-2.webp" width="61" height="60" alt="">олексій</h3><p>«п’ю замість другої чашки кави після обіду. легкість у шлунку неймовірна, а смак натуральний відчувається, реальний сік ягід, а не хімоза!»</p></article>
+          <article>
+            <img class="caption-art review-art" src="assets/review-3.webp" width="682" height="388" alt="дарина. «замовила сет із 4 смаків на офіс, приїхало за один день! дизайн баночки взагалі окремий кайф. фаворит тепер лимон-імбир!»" loading="lazy">
+            <h3><img src="assets/avatar-3.webp" width="61" height="60" alt="">дарина</h3><p>«замовила сет із 4 смаків на офіс, приїхало за один день! дизайн баночки взагалі окремий кайф. фаворит тепер лимон-імбир!»</p></article>
+        </div>
+        <button data-action="next-review" class="icon round next" aria-label="Наступний відгук"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <footer>
+      <div class="footer-frame">
+        <img src="assets/footer.webp" width="1440" height="880" alt="SPRAGA" loading="lazy">
+      </div>
+      <div class="footer-frame">
+        <nav aria-label="Посилання внизу сторінки">
+          <a href="#about"><img src="assets/footer-about.webp" width="246" height="88" alt="про нас"></a>
+          <a href="#flavors"><img src="assets/footer-flavors.webp" width="210" height="88" alt="смаки"></a>
+          <a href="#production"><img src="assets/footer-production.webp" width="344" height="88" alt="виробництво"></a>
+          <img src="assets/footer-social.webp" width="276" height="88" alt="instagram">
+          <img src="assets/footer-copyright.webp" width="302" height="88" alt="© 2026 spraga">
+        </nav>
+      </div>
+    </footer>
+  </main>
+  <main id="page" class="page" hidden></main>
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <button class="icon close" data-action="close-drawer" aria-label="Закрити кошик"><svg><use href="#cross"/></svg></button>
+    <h2 id="drawer-title">Кошик</h2>
+    <div id="drawer-items"></div>
+    <a class="button bottom-button" href="#cart">купити</a>
+  </dialog>
+  <div id="announcement" class="visually-hidden" aria-live="polite"></div>
+  <div class="cursor-glow-layer" aria-hidden="true" hidden>
+    <div class="cursor-glow"><span></span></div>
+  </div>
+</body>
+</html>

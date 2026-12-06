@@ -1,0 +1,99 @@
+.can-viewer { min-width: 0; align-self: start; }
+.can-stage { aspect-ratio: 1; width: 100%; }
+[data-flavor="1"] .can-stage { aspect-ratio: 663 / 614; }
+
+.can-stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  perspective: 850px;
+  background-color: #e7dcec;
+  background-image: radial-gradient(ellipse at 48% 34%, #fff9, transparent 73%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.can-stage.dragging { cursor: grabbing; }
+.can-shadow {
+  position: absolute;
+  bottom: 14%;
+  width: 46%;
+  height: 7%;
+  background: #21112760;
+  border-radius: 50%;
+  filter: blur(12px);
+}
+.can-mesh {
+  --diameter: min(35cqw, 177px);
+  --radius: calc(var(--diameter) / 2);
+  --can-height: calc(var(--diameter) * 1.84);
+  /* 40 facets. Each stripe covers one face of the regular polygon. */
+  --stripe: calc(var(--diameter) * .07870);
+  position: relative;
+  width: var(--diameter);
+  height: var(--can-height);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.can-panel {
+  position: absolute;
+  left: calc(50% - var(--stripe) / 2);
+  width: calc(var(--stripe) + .45px);
+  height: 100%;
+  backface-visibility: hidden;
+  transform: rotateY(var(--angle)) translateZ(var(--radius));
+  background-image:
+    linear-gradient(to bottom, #667078 0%, #f2f5f7 2%, #777e82 3%, #c5c9ca 6%, transparent 9%, transparent 93%, #d2d6d7 95%, #7b8288 98%, #f0f3f3 100%),
+    linear-gradient(rgba(15, 13, 19, var(--shade)), rgba(15, 13, 19, var(--shade))),
+    var(--label-texture);
+  background-size: 100% 100%, 100% 100%, calc(var(--stripe) * 40) 100%;
+  background-position: 0 0, 0 0, calc(-1 * var(--panel) * var(--stripe)) 0;
+}
+.can-cap {
+  position: absolute;
+  top: calc(50% - var(--radius));
+  width: 100%;
+  height: var(--diameter);
+  border-radius: 50%;
+  border: 3px solid #abb1b5;
+  backface-visibility: hidden;
+  background: radial-gradient(circle, #adb5bb 50%, #747e84 60%, #dce3e5 68%);
+  box-shadow: inset 0 0 0 3px #e1e5e6a0;
+}
+.can-top { transform: translateY(calc(-1 * var(--can-height) / 2)) rotateX(90deg); }
+.can-bottom { transform: translateY(calc(var(--can-height) / 2)) rotateX(-90deg); }
+.can-top i {
+  display: block;
+  width: 23%;
+  height: 42%;
+  margin: 27% auto;
+  border: 3px solid #6f777b;
+  border-radius: 40%;
+  box-shadow: inset 0 0 0 4px #dce3e5;
+}
+.can-viewer figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: clamp(13px, .72rem, 17px);
+}
+.can-mode {
+  margin-left: auto;
+  padding: 7px 12px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.can-mode:hover { background: #ebebeb; }
+
+@media (max-width: 960px) {
+  .can-photo, .can-stage { max-height: 65svh; object-fit: contain; }
+}

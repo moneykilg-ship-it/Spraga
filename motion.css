@@ -1,0 +1,235 @@
+@media (prefers-reduced-motion: no-preference) {
+  #drawer[open] {
+    animation: drawer-enter 330ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #drawer[open]::backdrop {
+    backdrop-filter: blur(5px);
+    animation: backdrop-enter 330ms ease-out;
+  }
+
+  .product-page, .success-box {
+    animation: modal-enter 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .success { animation: backdrop-enter 360ms ease-out; }
+  .hero-art { animation: float 6s ease-in-out infinite; }
+  .reviews h2 img { transform: translateY(var(--splash-offset, 0px)); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .product-image img {
+    transition: transform 220ms ease-out;
+  }
+
+  .product-card:hover .product-image img { transform: scale(1.04); }
+  .product-card:hover .round { animation: cart-bounce 380ms ease-out; }
+  .button:not(.hero-button), .button:not(.hero-button):hover {
+    background-image: linear-gradient(var(--hover), var(--hover));
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% 0;
+  }
+  .button:not(.hero-button):hover { background-size: 100% 100%; background-color: var(--gold); }
+}
+
+@keyframes backdrop-enter {
+  from { backdrop-filter: blur(0); }
+  to { backdrop-filter: blur(5px); }
+}
+
+@keyframes drawer-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes modal-enter {
+  from { opacity: .55; transform: scale(.975); filter: blur(3px); backdrop-filter: blur(5px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); backdrop-filter: blur(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes cart-bounce {
+  0%, 100% { transform: translateY(0); }
+  42% { transform: translateY(-6px); }
+  70% { transform: translateY(1px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  button:active, .button:active {
+    filter: brightness(1.14) drop-shadow(0 0 7px #ffc12399);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent, currentColor 120%);
+    color: #7651a2;
+    opacity: 0;
+  }
+
+
+  body:has(.product-image:hover)::after { opacity: .23; }
+  body:has(.product-image[data-flavor="2"]:hover)::after { color: #c62555; }
+  body:has(.product-image[data-flavor="3"]:hover)::after { color: #b36c19; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  body::after { transition: opacity 260ms ease-out, color 260ms ease-out; }
+}
+
+.water { position: relative; }
+.water-film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1440 / 811;
+  object-fit: cover;
+}
+.water-toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 12px;
+  color: #fff;
+  background: #170116a0;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover, button:hover {
+    box-shadow: 0 0 0 2px #ffc12366, 0 0 13px #ffc12385;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button, .button {
+    transition: background-color 160ms ease-out, color 160ms ease-out, box-shadow 200ms ease-out, background-size 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.production-photo {
+  overflow: hidden;
+}
+
+.production-viewport { overflow-x: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .production { --production-travel: 140px; }
+  .production[style*="--production-progress"] h2 img,
+  .production[style*="--production-progress"] .small-production {
+    will-change: transform, translate;
+  }
+  .production h2 img {
+    transform: translateX(calc(var(--production-travel) * var(--production-progress, 0)));
+  }
+  .production .small-production {
+    translate: calc(-1 * var(--production-travel) * var(--production-progress, 0));
+  }
+}
+
+@media (max-width: 960px) {
+  .production { --production-travel: calc(var(--gutter) - 2px); }
+}
+
+.cursor-glow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cursor-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.cursor-glow span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 24px;
+  translate: -50% -50%;
+  background: url("assets/cursor-hero-droplet.webp") center / contain no-repeat;
+  transition: scale .25s ease;
+}
+
+.cursor-glow span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 32% at 39% 34%, rgba(255, 224, 249, .66), transparent),
+    radial-gradient(ellipse 28% 38% at 67% 62%, rgba(187, 151, 222, .48), transparent);
+  background-size: 145% 145%;
+  mask: url("assets/cursor-hero-droplet.webp") center / contain no-repeat;
+  animation: droplet-sheen 3.8s ease-in-out infinite alternate;
+}
+
+.cursor-glow-layer.is-over-control .cursor-glow span { scale: 1.12; }
+
+@keyframes droplet-sheen {
+  from { background-position: 100% 100%, 0% 0%; opacity: .44; }
+  to { background-position: 0% 0%, 100% 100%; opacity: .82; }
+}
+
+.hero-button { transition: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-button:hover {
+    background: #a66e38;
+    box-shadow: 0 0 24px rgba(247, 193, 50, .55);
+  }
+}
+
+@media (hover: none) {
+  .cursor-glow-layer { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal :is(.product-card, .about-frame > figure, .production-frame > *, .water, .review-art-frame > h2, .review-list > article, .footer-frame > *) {
+    opacity: 0;
+    transform: translateY(58px) scale(.94);
+    transition: none;
+  }
+
+  .scroll-reveal :is(.product-card, .about-frame > figure, .production-frame > *, .water, .review-art-frame > h2, .review-list > article, .footer-frame > *).show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity .3s ease-out, transform .66s cubic-bezier(.16, 1.12, .3, 1);
+    transition-delay: calc(var(--index, 0) * 340ms);
+  }
+
+  .scroll-reveal .product-card.flavor-reset,
+  .scroll-reveal :is(.product-card, .water, .footer-frame > nav):focus-within {
+    transition: none;
+  }
+
+  .scroll-reveal :is(.product-card, .water, .footer-frame > nav):focus-within {
+    opacity: 1;
+    transform: none;
+  }
+}
